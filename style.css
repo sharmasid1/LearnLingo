@@ -1,0 +1,399 @@
+/* Load Google Font with Devanagari support */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Inter:wght@400;600;700;800&display=swap');
+
+/* === Reset & Base === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+  background: #0b1a33;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 20px 40px;
+  color: #e8d9b0;
+}
+
+/* === Header === */
+header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+header h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f5c842, #e8a020);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #7a92b5;
+  margin-top: 6px;
+  letter-spacing: 0.3px;
+}
+
+/* === Main layout === */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* === Category Filter Bar === */
+.category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+}
+
+.cat-btn {
+  background: #152344;
+  border: 1px solid #2a3f6a;
+  color: #7a92b5;
+  border-radius: 50px;
+  padding: 7px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+}
+
+.cat-btn:hover {
+  border-color: #f5c842;
+  color: #f5c842;
+}
+
+.cat-btn.active {
+  background: linear-gradient(135deg, #f5c842, #e8a020);
+  border-color: transparent;
+  color: #0b1a33;
+}
+
+/* === Progress === */
+.progress-section {
+  width: 100%;
+  text-align: center;
+}
+
+.score-display {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f5c842;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.progress-bar-track {
+  background: #152344;
+  border-radius: 50px;
+  height: 10px;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #2a3f6a;
+}
+
+.progress-bar-fill {
+  background: linear-gradient(90deg, #f5c842, #e8a020);
+  height: 100%;
+  width: 0%;
+  border-radius: 50px;
+  transition: width 0.5s ease;
+}
+
+.card-counter {
+  font-size: 0.8rem;
+  color: #4a6080;
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+}
+
+/* === Card 3D flip scene === */
+.card-scene {
+  width: 360px;
+  height: 230px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  border-radius: 20px;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* Front (Hindi) — navy with gold border */
+.card-front {
+  background: linear-gradient(160deg, #152344, #0e1c38);
+  border: 1px solid #2e4a7a;
+}
+
+/* Subtle gold shimmer line at top */
+.card-front::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f5c842, transparent);
+  border-radius: 2px;
+}
+
+/* Back (English) — gold */
+.card-back {
+  background: linear-gradient(160deg, #c8911a, #f5c842);
+  border: 1px solid #e8a020;
+  transform: rotateY(180deg);
+}
+
+.lang-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  opacity: 0.55;
+}
+
+.card-front .lang-label { color: #7a92b5; }
+.card-back .lang-label  { color: #5a3a00; }
+
+.word {
+  font-size: 2.3rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.card-front .word { color: #f5c842; }
+.card-back .word  { color: #1a0e00; }
+
+.hint {
+  font-size: 0.78rem;
+  opacity: 0.4;
+  margin-top: 4px;
+}
+
+/* Speaker button on front of card */
+.audio-btn {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background: rgba(245, 200, 66, 0.1);
+  border: 1px solid rgba(245, 200, 66, 0.25);
+  color: #f5c842;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.audio-btn:hover {
+  background: rgba(245, 200, 66, 0.2);
+  border-color: #f5c842;
+  transform: scale(1.1);
+}
+
+/* === Action buttons === */
+.action-buttons {
+  display: flex;
+  gap: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.action-buttons.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* === Nav buttons === */
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* === Buttons === */
+.btn {
+  border: none;
+  border-radius: 50px;
+  padding: 12px 26px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  letter-spacing: 0.3px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+  opacity: 0.85;
+}
+
+.btn-got-it {
+  background: linear-gradient(135deg, #f5c842, #e8a020);
+  color: #0b1a33;
+  box-shadow: 0 4px 20px rgba(245, 200, 66, 0.35);
+}
+
+.btn-nope {
+  background: #152344;
+  color: #7a92b5;
+  border: 1px solid #2a3f6a;
+}
+
+.btn-nope:hover {
+  border-color: #7a92b5;
+  color: #b0c4de;
+}
+
+.btn-secondary {
+  background: #152344;
+  color: #7a92b5;
+  border: 1px solid #2a3f6a;
+  font-size: 0.85rem;
+  padding: 10px 20px;
+}
+
+.btn-secondary:hover {
+  border-color: #f5c842;
+  color: #f5c842;
+}
+
+/* === Completion screen === */
+.completion-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 12, 26, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+
+.completion-screen.show {
+  display: flex;
+}
+
+.completion-card {
+  background: linear-gradient(160deg, #152344, #0e1c38);
+  border: 1px solid #2e4a7a;
+  border-radius: 24px;
+  padding: 44px 52px;
+  text-align: center;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gold shimmer at top of completion card */
+.completion-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f5c842, transparent);
+}
+
+.completion-emoji {
+  font-size: 3.5rem;
+}
+
+.completion-card h2 {
+  font-size: 1.9rem;
+  background: linear-gradient(135deg, #f5c842, #e8a020);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.completion-card p {
+  font-size: 1rem;
+  color: #7a92b5;
+}
+
+.final-score {
+  font-weight: 700;
+  color: #e8d9b0 !important;
+  font-size: 1.05rem !important;
+}
+
+/* === Responsive === */
+@media (max-width: 420px) {
+  .card-scene {
+    width: 300px;
+    height: 210px;
+  }
+
+  .word {
+    font-size: 1.9rem;
+  }
+
+  header h1 {
+    font-size: 1.9rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .completion-card {
+    padding: 32px 28px;
+  }
+}
